@@ -1,5 +1,8 @@
 import javax.swing.JOptionPane;
 
+/*
+ * This class is the user interface to the player of the game "bull eye", it uses chat boxes to interact with the user.
+ */
 public class Main {
 
 	private static final int NUM_LENGTH = 4;
@@ -34,6 +37,9 @@ public class Main {
 
 	}
 
+	// this method gets a string with a guess of the number.
+	// it check that the string consists of 4 characters that are digits.
+	// the method returns a boolean of true if the string is OK or false.
 	public static boolean checkNum(String theGuess) {
 		if (theGuess.length() != NUM_LENGTH)
 			return false;
@@ -51,6 +57,9 @@ public class Main {
 
 	}
 
+	// this method gets a string of the guess(after input validation) and converts
+	// it to an array of numbers.
+	// it return the array.
 	public static int[] convertToArray(String theGuess) {
 		int[] guessNum = new int[NUM_LENGTH];
 		for (int i = 0; i < NUM_LENGTH; i++) {
