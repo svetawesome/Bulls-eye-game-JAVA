@@ -17,23 +17,27 @@ public class Main {
 
 		while (!game.getWin()) {
 			theGuess = JOptionPane.showInputDialog(null, game.getHistory() + "please enter your guess:");
-			// System.out.println("My guess is: " + theGuess);
-			// game.printSecretNumForTest();
+			if (theGuess == null) {
+				JOptionPane.showMessageDialog(null, "Thanks for playing, goodbye!");
+				break;
+			}
 			if (!checkNum(theGuess))
 				JOptionPane.showMessageDialog(null, "Bad input, try again", "Error", JOptionPane.ERROR_MESSAGE);
 			else {
 				guessNum = convertToArray(theGuess);
 				String result = game.checkGuess(guessNum);
 				JOptionPane.showMessageDialog(null, result);
-				// System.out.println("My guess is: " + guessNum[0] + guessNum[1] + guessNum[2]
-				// + guessNum[3]);
 			}
-			// game.printSecretNumForTest();
+			if (game.getWin()) {
+				int answer = JOptionPane.showConfirmDialog(null, "You Won!" + "\n It took you " + game.getNumOfGuesses()
+						+ " guesses.\n Do you want to play again?", "Victory!", JOptionPane.YES_NO_OPTION);
+				if (answer == JOptionPane.YES_OPTION) {
+					game.restart();
+				} else {
+					JOptionPane.showMessageDialog(null, "Thanks for playing, goodbye!");
+				}
+			}
 		}
-		// if (theGuess.length() != NUM_LENGTH) {
-		// JOptionPane.showMessageDialog(null, "Bad input", "Error",
-		// JOptionPane.ERROR_MESSAGE);
-		// }
 
 	}
 

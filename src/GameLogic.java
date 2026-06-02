@@ -9,6 +9,7 @@ public class GameLogic {
 	private static final int DIGITS_NUM = 10;
 	private int[] secretNum = new int[NUM_LENGTH];
 	private boolean[] isUsed = new boolean[DIGITS_NUM];
+	private int guessNum = 0;
 	private String history = "";
 	private boolean win = false;
 
@@ -29,6 +30,7 @@ public class GameLogic {
 		generateSecretNum();
 		history = "";
 		this.win = false;
+		this.guessNum = 0;
 
 	}
 
@@ -51,16 +53,16 @@ public class GameLogic {
 	 * errors), and checks if the number the player guessed is similar to the number
 	 * the game generated. for each number that is in the generated number but not
 	 * in the right place the hits get a plus one. For each number that is also in
-	 * the right place the bulls gets a plus one. the method keeps a string with the
-	 * guess, number of hits and number of bulls in the history, and returns this
-	 * string.
+	 * the right place the bulls gets a plus one.If the guess is a "bulls eye" the
+	 * WIN variable is updated to true. the method keeps a string with the guess,
+	 * number of hits and number of bulls in the history, and returns this string.
 	 * 
 	 */
 	public String checkGuess(int[] guessNum) {
 		int bulls = 0;
 		int hits = 0;
 		String guessStr = "";
-
+		this.guessNum++;
 		for (int i = 0; i < NUM_LENGTH; i++) {
 			int digit = guessNum[i];
 			guessStr = guessStr + digit;
@@ -85,14 +87,10 @@ public class GameLogic {
 
 	public String getHistory() {
 		return history;
-
 	}
 
-	public void printSecretNumForTest() {
-		System.out.print("The secret number is: ");
-		for (int i = 0; i < NUM_LENGTH; i++) {
-			System.out.print(secretNum[i]);
-		}
-		System.out.println(); // ירידת שורה בסוף ההדפסה
+	public int getNumOfGuesses() {
+		return this.guessNum;
 	}
+
 }
